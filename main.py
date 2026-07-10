@@ -3,9 +3,10 @@ import argparse
 
 from dotenv import load_dotenv
 from openai import OpenAI
+from prompts import system_prompt
 
 def generate_content(client,messages):
-    response = client.chat.completions.create(model="openrouter/free", messages=messages)
+    response = client.chat.completions.create(model="openrouter/free", messages=messages,)#temperature=0
     if response.usage is None:
         raise RuntimeError('usage object is None.')
     return response
@@ -26,6 +27,10 @@ args =parser.parse_args()
 
 
 messages = [
+    {
+        "role": "system",
+        "content":system_prompt
+    },
     {
         "role": "user",
         "content": args.user_input #"Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum.",
