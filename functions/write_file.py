@@ -1,5 +1,27 @@
 import os
 
+schema_write_file = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Write content in a file in project directory with specified content",
+        "parameters": {
+            "type": "object",
+            "required":["file_path","content"],
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "file path to the file that want to write into in project directory.",
+                },
+                "content":{
+                    'type':"string",
+                    'description':'contet of file that you want to be written.'
+                }
+            },
+        },
+    },
+}
+
 
 def write_file(working_directory,file_path,content):
     try:

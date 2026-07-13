@@ -1,6 +1,28 @@
 import os
 import subprocess
 
+schema_run_python_file = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Execute Python files with optional arguments",
+        "parameters": {
+            "type": "object",
+            "required":["file_path"],
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "file path to the file that will be executed in project directory.",
+                },
+                "args":{
+                    'type':"array[args:str]",
+                    'description':'List of argument(items) that passed to the function.(default is None)'
+                }
+            },
+        },
+    },
+}
+
 
 def run_python_file(working_directory: str, file_path: str, args: list[str] | None = None) -> str:
 
