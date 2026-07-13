@@ -11,6 +11,7 @@ class Calculator:
             "*": lambda a, b: a * b,
             "/": lambda a, b: a / b,
         }
+        # Correct precedence: higher number means higher precedence
         self.precedence: dict[str, int] = {
             "+": 1,
             "-": 1,

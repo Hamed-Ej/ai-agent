@@ -38,25 +38,31 @@ messages = [
         "content": args.user_input #"Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum.",
     }
 ]
+for _ in range(20):
+    response = generate_content(client,messages)
+    message = response.choices[0].message
+    messages.append(message)
 
-response = generate_content(client,messages)
-message = response.choices[0].message
 
-if args.verbose :
-    print(f'User prompt: {messages[0]['content']}')
-    print(f'Prompt tokens:{response.usage.prompt_tokens}')
-    print(f'Response tokens:{response.usage.completion_tokens}')
-    print('Response:')
-    
-if message.tool_calls :
-    for tool_call in message.tool_calls:
-        result_message = call_function(tool_call,args.verbose)
+    if args.verbose :
+        print(f'User prompt: {messages[0]['content']}')
+        print(f'Prompt tokens:{response.usage.prompt_tokens}')
+        print(f'Response tokens:{response.usage.completion_tokens}')
+        print('Response:')
+        
+    if message.tool_calls :
+        for tool_call in message.tool_calls:
+            result_message = call_function(tool_call,args.verbose)
+            messages.append(result_message)
 
-        if not result_message['content']:
-            raise Exception('content of calling function is empty.')
-        if args.verbose :
-            print(f"-> {result_message['content']}")
+            if not result_message['content']:
+                raise Exception('content of calling function is empty.')
+            if args.verbose :
+                print(f"-> {result_message['content']}")
 
-elif message.tool_calls is None:
-    print(message.content)
+    elif message.tool_calls is None:
+        print(message.content)
+        break
+print("you've reached your loop limit and model dosent reached an end.")
+exit(1)
 
